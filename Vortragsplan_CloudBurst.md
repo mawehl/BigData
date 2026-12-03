@@ -87,7 +87,7 @@ Kernbotschaft in einem Satz: CloudBurst macht hochsensitives Read-Mapping skalie
 
 ## Folienplan für 25 Minuten
 
-25 Folien füllen 24:45 Minuten und lassen 0:15 Minuten Puffer. Stand: überarbeiteter Foliensatz vom 14. November 2026. Die Aufteilung: Einstieg 4 Folien, Hintergrund 2, Grundlagen 6, Umsetzung 5, Ergebnisse 5, Fazit 3. Gegenüber dem ersten Plan sind zwei Grundlagenfolien dazugekommen: Edit-Distanz mit Landau-Vishkin (Folie 9) und die Laufzeit des Algorithmus (seit dem 27. November als Backup 37). Seit dem 18. November steht das Dilemma nicht mehr im Problemteil, sondern als Folie 11 direkt nach den Zufallstreffern: Erst wird erklärt, warum mehr Fehler mehr Prüfarbeit bedeuten, dann folgt, wie die Werkzeuge damit umgehen und wo CloudBurst ansetzt. Am 26. November ist Folie 16 dazugekommen: Landau-Vishkin am Mini-Beispiel. Dafür ist Folie 15 um 0:15 kürzer, der Puffer schrumpft auf 0:15. Am 27. November ist die eigene Laufzeitformel ins Backup gewandert. Stattdessen fasst Folie 22 nach den Messungen zusammen, was sie über die Laufzeit sagen, nach Abschnitt 1.1 des Papers. Die Zeiten bleiben gleich.
+26 Folien füllen 24:40 Minuten und lassen 0:20 Minuten Puffer. Stand: überarbeiteter Foliensatz vom 14. November 2026. Die Aufteilung: Einstieg 4 Folien, Hintergrund 2, Grundlagen 6, Umsetzung 5, Ergebnisse 6, Fazit 3. Gegenüber dem ersten Plan sind zwei Grundlagenfolien dazugekommen: Edit-Distanz mit Landau-Vishkin (Folie 9) und die Laufzeit des Algorithmus (seit dem 27. November als Backup 38). Seit dem 18. November steht das Dilemma nicht mehr im Problemteil, sondern als Folie 11 direkt nach den Zufallstreffern: Erst wird erklärt, warum mehr Fehler mehr Prüfarbeit bedeuten, dann folgt, wie die Werkzeuge damit umgehen und wo CloudBurst ansetzt. Am 26. November ist Folie 16 dazugekommen: Landau-Vishkin am Mini-Beispiel. Dafür ist Folie 15 um 0:15 kürzer, der Puffer schrumpft auf 0:15. Am 27. November ist die eigene Laufzeitformel ins Backup gewandert. Stattdessen fasst Folie 23 nach den Messungen zusammen, was sie über die Laufzeit sagen, nach Abschnitt 1.1 des Papers. Die Zeiten bleiben gleich. Am 28. November ist die Einordnungsfolie entfallen. Ihre wichtigen Punkte stehen jetzt in den Notizen der Folien 13, 18, 19, 20 und 25, der Puffer wächst auf 1:15. Am 1. Dezember sind zwei Folien dazugekommen: Folie 21 zur Frage, was Hadoop gegenüber von Hand verteiltem RMAP bringt, und Folie 24 mit Beitrag und Grenzen des Papers. Dafür sind die Folien 20, 23 und 25 kürzer, der Puffer schrumpft auf 0:20.
 
 | Nr | Folientitel (Aussage) | Inhalt | Grafik | Dauer | Ende bei |
 | --- | --- | --- | --- | --- | --- |
@@ -110,14 +110,15 @@ Kernbotschaft in einem Satz: CloudBurst macht hochsensitives Read-Mapping skalie
 | 17 | Ein Seed wie AAAAAAA würde einen einzelnen Reducer lahmlegen | Low-Complexity-Seeds brauchten über 1 h statt unter 1 min · Redundanz-Trick verteilt sie | Reducer-Last vorher und nachher als Balken, rechts was Low-Complexity-Seeds sind und der Trick | 1:10 | 17:05 |
 | 18 | Der Test: 7 Millionen echte Reads, 24 Kerne, RMAP als Messlatte | 7,06 Mio. Illumina-Reads à 36 bp · Genom, Chromosom 1, Chromosom 22 · bis 4 Mismatches · RMAP auf 1 Kern | Kennzahlen und Referenzgrößen als Balken | 0:35 | 17:40 |
 | 19 | Die Laufzeit wächst linear mit den Reads, aber steil mit k | Fig. 3C · kürzere Seeds, mehr Zufallstreffer · k = 4 auf dem ganzen Genom scheitert nach 25 Mrd. Treffern an voller Platte | Fig. 3C neu gezeichnet | 1:15 | 18:55 |
-| 20 | Auf 24 Kernen 2× bis 33× schneller als RMAP: je sensitiver, desto besser | Fig. 4 · bei k = 0 dominiert der Sockel · über 24× laut Paper durch Implementierungsunterschiede und mehr Cache und RAM | Speedup-Balken mit Linie bei 24× | 1:15 | 20:10 |
-| 21 | In der Cloud werden aus 14 Stunden 8 Minuten | Fig. 5 · 4× mehr Kerne, 3,5× schneller · über 100× gegenüber RMAP · Merksatz 3 | Laufzeit über Kernzahl, gemessen und ideal | 1:05 | 21:15 |
-| 22 | Die Laufzeit skaliert: linear mit den Reads, fast linear mit den Kernen, steil mit k | drei Befunde aus den Folien 19 bis 21 · ideal linearer Speedup · Amdahl: 10 % seriell begrenzen auf 10× · die längste Aufgabe bestimmt das Ende (Abschnitt 1.1) | links drei Befunde, rechts „Warum nicht ganz linear?“ | 1:00 | 22:15 |
-| 23 | Stark bei voller Sensitivität, doch den Alltag bestimmen heute BWT-Aligner | Stärken und Grenzen (siehe „Kritische Punkte“) · Bowtie, BWA, Crossbow | zwei Spalten: was überzeugt, was man kritisch sehen muss | 1:15 | 23:30 |
-| 24 | Drei Dinge zum Mitnehmen | Schubfachprinzip · Seeds als Schlüssel · Skalierung · Antwort auf die Leitfrage | die drei Kerngrafiken verkleinert | 1:00 | 24:30 |
-| 25 | Quellen und Fragen | Paper, MapReduce, RMAP, Landau-Vishkin, Edit-Distanz, Bildquellen | – | 0:15 | 24:45 |
+| 20 | Auf 24 Kernen 2× bis 33× schneller als RMAP: je sensitiver, desto besser | Fig. 4 · bei k = 0 dominiert der Sockel · über 24× laut Paper durch Implementierungsunterschiede und mehr Cache und RAM | Speedup-Balken mit Linie bei 24× | 1:00 | 19:55 |
+| 21 | RMAP von Hand verteilt ist ähnlich schnell, Hadoop punktet beim Betrieb | Ad-hoc-Versuch: 24 Dateien, RMAP je Datei, Chromosom 22, 12× bis 29× · CloudBurst 2× bis 26× · Argumente des Papers: Lastverteilung, Neustart, HDFS, Cloud · kritisch: kein Tempo-Vorteil gemessen | Speedup-Balken Ad hoc gegen CloudBurst je k, rechts Argumente und Kritik | 0:50 | 20:45 |
+| 22 | In der Cloud werden aus 14 Stunden 8 Minuten | Fig. 5 · 4× mehr Kerne, 3,5× schneller · über 100× gegenüber RMAP · Merksatz 3 | Laufzeit über Kernzahl, gemessen und ideal | 1:05 | 21:50 |
+| 23 | Die Laufzeit skaliert: linear mit den Reads, fast linear mit den Kernen, steil mit k | drei Befunde aus den Folien 19, 20 und 22 · Amdahl: 10 % seriell begrenzen auf 10× · Overhead gegenüber RMAP bei kleinem k (Abschnitt 3) · die längste Aufgabe bestimmt das Ende (Abschnitt 1.1) | links drei Befunde, rechts „Warum nicht ganz linear?“ | 0:45 | 22:35 |
+| 24 | Der Beitrag: RMAPs Suche als MapReduce-Job, mit klaren Grenzen | nicht neu: RMAP, Schubfach, Landau-Vishkin · neu: MapReduce-Formulierung, kein globaler Index, lokale Entscheidungen, Nachweis · Grenzen: k = 0, Ausgabeflut, schmaler Vergleich, nicht alles gemessen | zwei Spalten: was neu ist, wo die Grenzen liegen | 1:05 | 23:40 |
+| 25 | Drei Dinge zum Mitnehmen | Schubfachprinzip · Seeds als Schlüssel · Skalierung · Antwort auf die Leitfrage · Einordnung nur gesprochen: BWT-Aligner, Spark, Crossbow | die drei Kerngrafiken verkleinert | 0:45 | 24:25 |
+| 26 | Quellen und Fragen | Paper, MapReduce, RMAP, Landau-Vishkin, Edit-Distanz, Bildquellen | – | 0:15 | 24:40 |
 
-Der Puffer ist mit 0:15 knapp. Wenn du beim Proben an Folie 17 später als 17:05 bist, lass Folie 16 mit Landau-Vishkin weg (spart 0:50) oder kürze Folie 9 auf die zwei Sätze „Edit-Distanz per DP“ und „nur das Band zählt“.
+Der Puffer liegt bei 0:20. Wenn du beim Proben an Folie 17 später als 17:05 bist, lass Folie 16 mit Landau-Vishkin weg (spart 0:50) oder kürze Folie 9 auf die zwei Sätze „Edit-Distanz per DP“ und „nur das Band zählt“.
 
 ### Sechs Schlüsselgrafiken
 
@@ -125,38 +126,39 @@ Der Puffer ist mit 0:15 knapp. Wenn du beim Proben an Folie 17 später als 17:05
 2. Read in k+1 Blöcken, Fehler treffen höchstens k davon (Folie 8)
 3. CloudBurst-Pipeline mit dem Mini-Beispiel (Folien 13 bis 15)
 4. Reducer-Last vor und nach dem Redundanz-Trick (Folie 17)
-5. Ergebnisplots: Laufzeit, Speedup, Cloud-Skalierung (Folien 19 bis 21)
+5. Ergebnisplots: Laufzeit, Speedup, Cloud-Skalierung (Folien 19 bis 22)
 6. Genom wird zu Reads zerschnitten (Folie 5)
 
-Neu dazugekommen ist die DP-Tabelle mit dem Band (Folie 9). Sie wird auf den Backup-Folien 28 und 29 wiederverwendet.
+Neu dazugekommen ist die DP-Tabelle mit dem Band (Folie 9). Sie wird auf den Backup-Folien 29 und 30 wiederverwendet.
 
 ### Backup-Folien
 
 | Nr | Thema | Wofür |
 | --- | --- | --- |
-| 26 | Seed-and-Extend gibt es in vielen Varianten | BLAST, RMAP, Spaced Seeds, Suffixbaum, BWT im Vergleich |
-| 27 | BWT-Aligner suchen in einem kompakten Index der Referenz | BWT an einem Beispiel, FM-Index, CloudBurst gegen Bowtie |
-| 28 | So füllt die dynamische Programmierung ein Feld der Tabelle | Edit-Distanz konkret: Startwerte, Rekurrenz, Rückweg, Varianten |
-| 29 | Landau-Vishkin Schritt für Schritt | L[d, e], ein Schritt, woher O(k · m) kommt |
-| 30 | Das Schubfachprinzip gilt auch mit Indels | exakter Block liegt verschoben, Start nur bis auf ± k bekannt |
-| 31 | So prüft der Reducer einen Kandidaten mit Indels | Landau-Vishkin vom Seed aus nach links und rechts, Flankenlänge m − s + k |
-| 32 | HDFS speichert jeden Block dreimal, Hadoop rechnet bei den Daten | NameNode und DataNodes, Blöcke und Kopien, Datenlokalität, wie CloudBurst seine Daten lädt |
-| 33 | Im Shuffle wählt ein Hash den Reducer, Sortieren bildet die Gruppen | hash(Seed) mod R am Mini-Beispiel, Sortieren beim Reducer, warum verteilte Hashtabelle, Last pro Reducer |
-| 34 | Ein Combiner fasst Werte schon vor dem Shuffle zusammen | Zählbeispiel mit Combiner, Einsatz im Filter-Job |
-| 35 | Ein zweiter Job behält nur das beste eindeutige Alignment | Filter-Job mit Schlüssel Read-ID und Wert Alignment, Top-2-Optimierung, Ausgabe wie RMAPM |
-| 36 | Ein Alignment wird mehrfach gefunden, aber nur einmal gemeldet | Duplikat-Regel am Beispiel |
-| 37 | Eine eigene Laufzeitformel: Sockel plus Prüfarbeit, geteilt durch die Kerne | P = L + 2(k+1) · n, Sortieren O(P · log P), C ≈ 2(k+1) · n · L/4^s, eigene Herleitung |
-| 38 | Die Laufzeit Phase für Phase | Terme der Laufzeitformel auf Backup 37, schlimmster Fall, Vergleich mit RMAP |
-| 39 | So viele Kandidaten entstehen im ganzen Genom | Überschlag zur Kandidatenflut (siehe „Tiefer verstehen“) |
-| 40 | Der Vergleich mit RMAP misst zwei Systeme | Hardware beider Seiten, Kernzeit gegen Wartezeit |
-| 41 | Auf dem ganzen Genom bleibt es bei rund 11× | Laufzeiten aus Fig. 3A, warum nur Chromosom 22 gezeigt wird |
-| 42 | 24 getrennte RMAP-Läufe schaffen 12× bis 29× | Ad-hoc-Parallelisierung im Detail |
-| 43 | Die Wahl der Instanz zählt mehr als die Zahl der Kerne | EC2-Instanztypen und Kosten |
-| 44 | Amdahl erklärt, warum 4× so viele Kerne nur 3,5× bringen | Amdahl-Rechnung zur Cloud-Skalierung |
+| 27 | Seed-and-Extend gibt es in vielen Varianten | BLAST, RMAP, Spaced Seeds, Suffixbaum, BWT im Vergleich |
+| 28 | BWT-Aligner suchen in einem kompakten Index der Referenz | BWT an einem Beispiel, FM-Index, CloudBurst gegen Bowtie |
+| 29 | So füllt die dynamische Programmierung ein Feld der Tabelle | Edit-Distanz konkret: Startwerte, Rekurrenz, Rückweg, Varianten |
+| 30 | Landau-Vishkin Schritt für Schritt | L[d, e], ein Schritt, woher O(k · m) kommt |
+| 31 | Das Schubfachprinzip gilt auch mit Indels | exakter Block liegt verschoben, Start nur bis auf ± k bekannt |
+| 32 | So prüft der Reducer einen Kandidaten mit Indels | Landau-Vishkin vom Seed aus nach links und rechts, Flankenlänge m − s + k |
+| 33 | HDFS speichert jeden Block dreimal, Hadoop rechnet bei den Daten | NameNode und DataNodes, Blöcke und Kopien, Datenlokalität, wie CloudBurst seine Daten lädt |
+| 34 | Im Shuffle wählt ein Hash den Reducer, Sortieren bildet die Gruppen | hash(Seed) mod R am Mini-Beispiel, Sortieren beim Reducer, warum verteilte Hashtabelle, Last pro Reducer |
+| 35 | Ein Combiner fasst Werte schon vor dem Shuffle zusammen | Zählbeispiel mit Combiner, Einsatz im Filter-Job |
+| 36 | Ein zweiter Job behält nur das beste eindeutige Alignment | Filter-Job mit Schlüssel Read-ID und Wert Alignment, Top-2-Optimierung, Ausgabe wie RMAPM |
+| 37 | Ein Alignment wird mehrfach gefunden, aber nur einmal gemeldet | Duplikat-Regel am Beispiel |
+| 38 | Eine eigene Laufzeitformel: Sockel plus Prüfarbeit, geteilt durch die Kerne | P = L + 2(k+1) · n, Sortieren O(P · log P), C ≈ 2(k+1) · n · L/4^s, eigene Herleitung |
+| 39 | Die Laufzeit Phase für Phase | Terme der Laufzeitformel auf Backup 38, schlimmster Fall, Vergleich mit RMAP |
+| 40 | Bei kleinem k überwiegt der Overhead des Verteilens, bei großem k die Prüfarbeit | Schema Overhead gegen Prüfarbeit je k, was Overhead und Prüfarbeit sind, Folge für den Speedup, Abschnitt 3 |
+| 41 | So viele Kandidaten entstehen im ganzen Genom | Überschlag zur Kandidatenflut (siehe „Tiefer verstehen“) |
+| 42 | Der Vergleich mit RMAP misst zwei Systeme | Hardware beider Seiten, Kernzeit gegen Wartezeit |
+| 43 | Auf dem ganzen Genom bleibt es bei rund 11× | Laufzeiten aus Fig. 3A, warum nur Chromosom 22 gezeigt wird |
+| 44 | 24 getrennte RMAP-Läufe schaffen 12× bis 29× | Ad-hoc-Parallelisierung im Detail |
+| 45 | Die Wahl der Instanz zählt mehr als die Zahl der Kerne | EC2-Instanztypen und Kosten |
+| 46 | Amdahl erklärt, warum 4× so viele Kerne nur 3,5× bringen | Amdahl-Rechnung zur Cloud-Skalierung |
 
-Die Folien 27, 30, 40 und 41 sind für die kritischen Fragen dazugekommen: BWT-Aligner, Indels im Schubfachprinzip, Fairness des RMAP-Vergleichs und das ganze Genom.
+Die Folien 28, 31, 42 und 43 sind für die kritischen Fragen dazugekommen: BWT-Aligner, Indels im Schubfachprinzip, Fairness des RMAP-Vergleichs und das ganze Genom.
 
-Nicht als eigene Folie umgesetzt: MerInfo-Kodierung (steht in der Notiz zu Folie 14). Das Shuffle-Volumen steht als Überschlag auf Backup 41.
+Nicht als eigene Folie umgesetzt: MerInfo-Kodierung (steht in der Notiz zu Folie 14). Das Shuffle-Volumen steht als Überschlag auf Backup 43.
 
 ## Paper verstehen
 
@@ -173,12 +175,12 @@ Lies das Paper dreimal mit steigender Tiefe. Nach dem zweiten Durchgang solltest
 | Abschnitt | Inhalt | Rolle im Vortrag |
 | --- | --- | --- |
 | 1 Introduction | NGS-Datenflut, Read-Mapping, bestehende Tools | Motivation, Folien 5, 6 und 11 |
-| 1.1 MapReduce and Hadoop | Map, Shuffle, Reduce, Combiner, Amdahl, HDFS, EC2 | kurz, Folie 12, Combiner auch in Backup 34 |
+| 1.1 MapReduce and Hadoop | Map, Shuffle, Reduce, Combiner, Amdahl, HDFS, EC2 | kurz, Folie 12, Combiner auch in Backup 35 |
 | 1.2 Read mapping | Mismatch und Indel, Seed-and-Extend, Schubfach-Argument, BWT-Tools | zentral, Folien 7 bis 11 |
 | 2 Algorithm (2.1 bis 2.4) | Map, Shuffle, Reduce, Load-Balancing, Filterung | Kern, Folien 13 bis 17 |
 | 3 Results | lokaler Cluster: Skalierung, Vergleich mit RMAP, Ad-hoc-Aufteilung | Folien 18 bis 20 |
-| 4 Amazon Cloud Results | EC2-Instanztypen, Skalierung bis 96 Kerne | Folie 21 |
-| 5 Discussion | Einordnung, Future Work | Folie 23 |
+| 4 Amazon Cloud Results | EC2-Instanztypen, Skalierung bis 96 Kerne | Folie 22 |
+| 5 Discussion | Einordnung, Future Work | Folie 24, Notizen zu Folie 13 und 18 |
 
 ### Das Paper in fünf Sätzen
 
@@ -306,7 +308,7 @@ Alle Messungen nutzen 7,06 Mio. echte Reads à 36 bp und erlauben bis zu 4 Misma
 - Fig. 2, CloudBurst-Überblick: Folien 13 bis 15
 - Fig. 3, Laufzeit über Read-Zahl für Genom, Chr. 1 und Chr. 22: Folie 19 (gezeigt wird Fig. 3C)
 - Fig. 4, Speedup gegenüber RMAP: Folie 20
-- Fig. 5, Skalierung auf EC2: Folie 21
+- Fig. 5, Skalierung auf EC2: Folie 22
 
 ## Tiefer verstehen: eigene Überschläge
 
@@ -352,7 +354,7 @@ Mit diesem f brächten 192 Kerne nur 6× statt 8× Tempo gegenüber 24 Kernen, u
 
 ## Kritische Punkte und erwartbare Fragen
 
-Das Paper ist sauber, lässt aber einige Fragen offen. Die folgenden Punkte gehören auf die Einordnungsfolie (Folie 23) und in deine Vorbereitung auf die Diskussion.
+Das Paper ist sauber, lässt aber einige Fragen offen. Die folgenden Punkte stehen in den Notizen der passenden Folien (vor allem 13, 18, 19, 20 und 25), die wichtigsten auf Folie 24, und gehören in deine Vorbereitung auf die Diskussion.
 
 ### Kritische Punkte
 
@@ -364,7 +366,7 @@ Das Paper ist sauber, lässt aber einige Fragen offen. Die folgenden Punkte geh�
 - Die ganze Referenz wird in jedem Lauf neu emittiert und geshuffelt. Nur größere Read-Batches verteilen diesen Aufwand.
 - Kleiner Rechenfehler: Ein zufälliges 7-mer trifft das Genom rund 175.000-mal, nicht „> 17 500“-mal.
 - Unstimmigkeit zwischen zwei Messungen: Fig. 3C zeigt für Chromosom 22, k = 4 und 7 Mio. Reads rund 2.750 s, Abschnitt 4 nennt für denselben Cluster 1.921 s. Vermutlich meldet Fig. 3 alle Alignments, während die späteren Läufe den Filter-Job nutzen. Das Paper sagt das nur für Fig. 4 ausdrücklich.
-- Das Paper gibt keine Laufzeitformel an. Die Formel auf Backup 37 ist eine eigene Herleitung aus seinen Bausteinen und muss so benannt werden, wenn du sie zeigst. Im Hauptteil deutet Folie 22 die Messungen nur mit dem, was das Paper in Abschnitt 1.1 sagt.
+- Das Paper gibt keine Laufzeitformel an. Die Formel auf Backup 38 ist eine eigene Herleitung aus seinen Bausteinen und muss so benannt werden, wenn du sie zeigst. Im Hauptteil deutet Folie 23 die Messungen nur mit dem, was das Paper in Abschnitt 1.1 sagt.
 - Heute dominieren BWT-Aligner wie Bowtie und BWA, Reads sind länger und gepaart, und für Big-Data-Pipelines hat Spark Hadoop MapReduce weitgehend abgelöst.
 
 ### Erwartbare Fragen
@@ -373,22 +375,22 @@ Das Paper ist sauber, lässt aber einige Fragen offen. Die folgenden Punkte geh�
 | --- | --- | --- |
 | Findet CloudBurst garantiert alle Treffer mit höchstens k Unterschieden? | Ja. k+1 disjunkte Blöcke, k Fehler treffen höchstens k davon. Das gilt auch für Indels (Baeza-Yates 1992, im Paper zitiert). | Schubfach (Folie 8) |
 | Warum alle k-mere der Referenz, aber nur disjunkte der Reads? | Der fehlerfreie Block kann an jeder Genomposition beginnen. Beim Read reicht die Zerlegung in k+1 Blöcke, das spart Paare. | Mini-Beispiel (Folie 14) |
-| Warum nicht einfach die Reads aufteilen und RMAP 24-mal starten? | Im Paper getestet: nur 12× bis 29×, weil die Teilläufe unterschiedlich lange brauchen. Dazu fehlen Fehlertoleranz und Datenlokalität, und jeder Rechner braucht die ganze Referenz. | Backup 42 |
-| Warum ist der Speedup bei k = 0 so klein? | Der fixe Aufwand, alle Referenz-k-mere zu emittieren und zu shufflen, dominiert. Pro Seed gibt es kaum Rechenarbeit (Amdahl). | Laufzeit (Folie 22, Backups 37 und 38) |
-| Wie verhindert CloudBurst doppelte Treffer? | Nur der Seed mit dem kleinsten Offset behält ein Alignment. Jeder Reducer entscheidet das lokal anhand der Flanken. | Backup 36 |
+| Warum nicht einfach die Reads aufteilen und RMAP 24-mal starten? | Im Paper getestet: nur 12× bis 29×, weil die Teilläufe unterschiedlich lange brauchen. Dazu fehlen Fehlertoleranz und Datenlokalität, und jeder Rechner braucht die ganze Referenz. | Folie 21, Backup 44 |
+| Warum ist der Speedup bei k = 0 so klein? | Der fixe Aufwand, alle Referenz-k-mere zu emittieren und zu shufflen, dominiert. Pro Seed gibt es kaum Rechenarbeit, und RMAP hat diesen Aufwand gar nicht (Abschnitt 3). | Folie 20, Folie 23, Backup 40 |
+| Wie verhindert CloudBurst doppelte Treffer? | Nur der Seed mit dem kleinsten Offset behält ein Alignment. Jeder Reducer entscheidet das lokal anhand der Flanken. | Backup 37 |
 | Was passiert mit sehr häufigen Seeds wie AAAAAAA? | Redundanz-Trick: Referenzkopien, Reads zufällig verteilt. Gleiche Gesamtarbeit, aber parallel. | Folie 17 |
-| Warum haben sich BWT-Aligner durchgesetzt? | Kompakter Index, sehr schnell bei wenigen Fehlern und Suche nach dem besten Treffer, und das reicht den meisten Anwendungen. CloudBurst lohnt sich, wenn alle Treffer oder viele Fehler gebraucht werden. | Backup 27 |
+| Warum haben sich BWT-Aligner durchgesetzt? | Kompakter Index, sehr schnell bei wenigen Fehlern und Suche nach dem besten Treffer, und das reicht den meisten Anwendungen. CloudBurst lohnt sich, wenn alle Treffer oder viele Fehler gebraucht werden. | Backup 28 |
 | Würde man das heute mit Spark bauen? | Möglich. Vorteil: Referenz-k-mere im Speicher halten und für mehrere Read-Batches wiederverwenden. Das Shuffle-Volumen pro Batch bleibt. | – |
 | Nutzt CloudBurst Basenqualitäten oder Paired-End-Reads? | Nein, beides nennt das Paper als Future Work. | – |
-| Was kostet ein Lauf in der Cloud? | Eigene Rechnung: 96 Kerne = 48 High-CPU-Medium-Instanzen × 0,20 $ ≈ 10 $ pro Stunde Clusterbetrieb, der Lauf dauert rund 8 Minuten. Dazu kommen Start und Datenupload. | Backup 43 |
-| Wie viel bringt mehr Hardware noch? | Amdahl-Schätzung: Etwa 5 % skalieren nicht, also höchstens 21× gegenüber 24 Kernen. Besseres Load-Balancing hilft mehr. | Backup 44 |
-| Was ist die Edit-Distanz, und wie berechnet man sie? | Kleinste Zahl an Ersetzungen, Einfügungen und Löschungen. Dynamische Programmierung über eine Tabelle, jedes Feld aus drei Nachbarn, O(m · n). | Folie 9, Backup 28 |
-| Wie arbeitet Landau-Vishkin, und wie nutzt CloudBurst ihn für Indels? | Bei höchstens k Fehlern zählen nur 2k + 1 Diagonalen. Pro Diagonale und Fehlerzahl merkt man sich die weiteste Position, O(k · m). Im Reducer vom Seed aus nach links und rechts über die Flanken. | Folie 16, Backup 29 und 31 |
-| Wie funktioniert der Shuffle als Hashtabelle? | hash(Seed) mod R wählt den Reducer, jeder Mapper rechnet das selbst aus. Der Reducer sortiert seine Partition nach Seed, gleiche Seeds stehen dann hintereinander. | Backup 33 |
-| Was liefert Hadoop außer map() und reduce(), und wie funktioniert HDFS? | Verteiltes Dateisystem: Dateien in Blöcken, jeder Block dreimal, der NameNode kennt die Orte. Map-Tasks laufen dort, wo die Daten liegen. Ausgefallene Tasks startet Hadoop neu. | Backup 32 |
-| Was ist ein Combiner, und nutzt CloudBurst einen? | Ein Vorab-Reduce im Mapper, der Daten im Shuffle spart. CloudBurst nutzt ihn nur im Filter-Job (Top 2 pro Read). | Folie 12, Backup 34 |
-| Wie ist die Laufzeit des Algorithmus? | Sockel für Zerlegen und Sortieren plus Prüfarbeit C ≈ 2(k+1) · n · L/4^s, geteilt durch die Kerne. Im schlimmsten Fall landet alles in einem Seed, dann L · 2(k+1) · n Paare. Eigene Herleitung. | Backups 37 und 38 |
-| Welche anderen Seed-and-Extend-Verfahren gibt es? | Hashtabelle über Referenz (BLAST) oder Reads (RMAP), Spaced Seeds (SOAP, MAQ, ZOOM), Suffixbaum (MUMmer), BWT (Bowtie, BWA). | Backup 26 |
+| Was kostet ein Lauf in der Cloud? | Eigene Rechnung: 96 Kerne = 48 High-CPU-Medium-Instanzen × 0,20 $ ≈ 10 $ pro Stunde Clusterbetrieb, der Lauf dauert rund 8 Minuten. Dazu kommen Start und Datenupload. | Backup 45 |
+| Wie viel bringt mehr Hardware noch? | Amdahl-Schätzung: Etwa 5 % skalieren nicht, also höchstens 21× gegenüber 24 Kernen. Besseres Load-Balancing hilft mehr. | Backup 46 |
+| Was ist die Edit-Distanz, und wie berechnet man sie? | Kleinste Zahl an Ersetzungen, Einfügungen und Löschungen. Dynamische Programmierung über eine Tabelle, jedes Feld aus drei Nachbarn, O(m · n). | Folie 9, Backup 29 |
+| Wie arbeitet Landau-Vishkin, und wie nutzt CloudBurst ihn für Indels? | Bei höchstens k Fehlern zählen nur 2k + 1 Diagonalen. Pro Diagonale und Fehlerzahl merkt man sich die weiteste Position, O(k · m). Im Reducer vom Seed aus nach links und rechts über die Flanken. | Folie 16, Backup 30 und 32 |
+| Wie funktioniert der Shuffle als Hashtabelle? | hash(Seed) mod R wählt den Reducer, jeder Mapper rechnet das selbst aus. Der Reducer sortiert seine Partition nach Seed, gleiche Seeds stehen dann hintereinander. | Backup 34 |
+| Was liefert Hadoop außer map() und reduce(), und wie funktioniert HDFS? | Verteiltes Dateisystem: Dateien in Blöcken, jeder Block dreimal, der NameNode kennt die Orte. Map-Tasks laufen dort, wo die Daten liegen. Ausgefallene Tasks startet Hadoop neu. | Backup 33 |
+| Was ist ein Combiner, und nutzt CloudBurst einen? | Ein Vorab-Reduce im Mapper, der Daten im Shuffle spart. CloudBurst nutzt ihn nur im Filter-Job (Top 2 pro Read). | Folie 12, Backup 35 |
+| Wie ist die Laufzeit des Algorithmus? | Sockel für Zerlegen und Sortieren plus Prüfarbeit C ≈ 2(k+1) · n · L/4^s, geteilt durch die Kerne. Im schlimmsten Fall landet alles in einem Seed, dann L · 2(k+1) · n Paare. Eigene Herleitung. | Backups 38 und 39 |
+| Welche anderen Seed-and-Extend-Verfahren gibt es? | Hashtabelle über Referenz (BLAST) oder Reads (RMAP), Spaced Seeds (SOAP, MAQ, ZOOM), Suffixbaum (MUMmer), BWT (Bowtie, BWA). | Backup 27 |
 
 ## Selbsttest
 
